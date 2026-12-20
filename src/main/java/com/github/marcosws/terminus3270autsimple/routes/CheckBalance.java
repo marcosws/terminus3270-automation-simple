@@ -4,10 +4,11 @@ import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 
-import com.github.marcosws.terminus3270.S3270Emulator;
-import com.github.marcosws.terminus3270.S3270Session;
-import com.github.marcosws.terminus3270.enums.EmulatorMode;
-import com.github.marcosws.terminus3270.enums.PFKey;
+import io.github.marcosws.terminus3270.S3270Emulator;
+import io.github.marcosws.terminus3270.S3270Session;
+import io.github.marcosws.terminus3270.components.CursorPosition;
+import io.github.marcosws.terminus3270.enums.EmulatorMode;
+import io.github.marcosws.terminus3270.enums.PFKey;
 import com.github.marcosws.terminus3270autsimple.utils.ConfigFakeS3270;
 
 
@@ -73,11 +74,11 @@ public class CheckBalance {
 		System.out.println(emulator.asciiScreen());
 		emulator.pauseScript(); // pause script - continue execution with Terminal Viewer (Continue Button)
 		
-		emulator.sendTextByField("Userid:", "TESTE"); // send text by field indentifier emulator.sendTextByField({field}, {text});
+		emulator.sendTextByLabel("Userid:", "TESTE"); // send text by field indentifier emulator.sendTextByField({field}, {text});
 		
 		emulator.tab(); // send key Tab
 		
-		emulator.sendTextByField("Password:", "1234");
+		emulator.sendTextByLabel("Password:", "1234");
 		
 		System.out.println(emulator.asciiScreen());
 		emulator.pauseScript();
@@ -88,18 +89,21 @@ public class CheckBalance {
 		emulator.pauseScript();
 		
 		String option = emulator.getTextBeforeField("- SALDO", 3);
-		emulator.sendTextByField("Opcao ==>", option.trim());
+		emulator.sendTextByLabel("Opcao ==>", option.trim());
 		
 		System.out.println(emulator.asciiScreen());
 		emulator.pauseScript();
 		
 		emulator.enter();
 		
-		System.out.println("Conta: " + emulator.getTextByField("Conta:", 20));
-		System.out.println("Titular: " + emulator.getTextByField("Titular:", 20));
-		System.out.println("Saldo atual: " + emulator.getTextByField("Saldo atual:", 20));
-		System.out.println("Limite: " + emulator.getTextByField("Limite:", 20));
-		System.out.println("Status: " + emulator.getTextByField("Status:", 20));
+		// row=2; col=26; size=17; result='CONSULTA DE SALDO' <- Information from TerminalViwer
+		System.out.println( "GET TEXT FROM POSITION: [" + emulator.getText(new CursorPosition(2, 26), 17) + "]"); 
+		
+		System.out.println("Conta: " + emulator.getTextFromField("Conta:", 20));
+		System.out.println("Titular: " + emulator.getTextFromField("Titular:", 20));
+		System.out.println("Saldo atual: " + emulator.getTextFromField("Saldo atual:", 20));
+		System.out.println("Limite: " + emulator.getTextFromField("Limite:", 20));
+		System.out.println("Status: " + emulator.getTextFromField("Status:", 20));
 		
 		System.out.println(emulator.asciiScreen());
 		emulator.pauseScript();
